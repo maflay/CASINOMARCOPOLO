@@ -1,9 +1,7 @@
 .promo {
     position: relative;
-    /* Necesario para que ::before funcione bien */
     z-index: 0;
     min-height: 100vh;
-    /* Asegura que tenga suficiente altura para que se vea */
 }
 
 .promo::before {

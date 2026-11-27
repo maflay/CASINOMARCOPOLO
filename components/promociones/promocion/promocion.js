@@ -91,3 +91,49 @@
       });
   }
 })();
+
+(() => {
+  const hoy = new Date();
+  const anio = hoy.getFullYear();
+  const mes = hoy.getMonth(); // 0 a 11
+
+  const primerDia = new Date(anio, mes, 1);
+  const ultimoDia = new Date(anio, mes + 1, 0);
+
+  const fechaFormateadaini = new Date(primerDia).toLocaleDateString("es-CO", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+
+  const fechaFormateadafin = new Date(ultimoDia).toLocaleDateString("es-CO", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+
+  document.getElementById("_fecha_promo_ini_")
+    ? (document.getElementById("_fecha_promo_ini_").textContent =
+        fechaFormateadaini)
+    : "";
+  document.getElementById("_fecha_promo_fin_")
+    ? (document.getElementById("_fecha_promo_fin_").textContent =
+        fechaFormateadafin)
+    : "";
+
+  document.querySelector(".date-vigencia")
+    ? (document.querySelector(".date-vigencia").innerHTML =
+        `<div class="section-vigencia">
+                                <h3>Vigencia</h3>
+                            </div>
+                            <div class="section-vigencia">
+                                <h3>INICIA</h3>
+                                <h3>${fechaFormateadaini}</h3>
+                            </div>
+                            <div class="section-vigencia">
+                                <h3>FINALIZA</h3>
+                                <h3>${fechaFormateadafin}</h3>
+                            </div>
+    `)
+    : "";
+})();
